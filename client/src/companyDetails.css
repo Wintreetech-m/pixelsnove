@@ -1,0 +1,4 @@
+.company-details { color: var(--ui-muted); overflow-wrap: anywhere; }
+.company-details strong { color: var(--ui-heading); }
+.company-details address { display: grid; gap: 2px; margin-top: 10px; font: inherit; font-size: 14px; line-height: 1.5; }
+.company-details address a { display: inline; width: fit-content; margin-top: 7px; color: var(--ui-accent); text-decoration: underline; text-underline-offset: 3px; }

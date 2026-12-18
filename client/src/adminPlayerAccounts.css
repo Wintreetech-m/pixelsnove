@@ -1,0 +1,36 @@
+.admin-points-dialog {
+  width: min(27rem, calc(100% - 2rem));
+  color: var(--ui-heading);
+}
+
+.admin-points-dialog::backdrop { background: #080711bf; }
+.admin-points-dialog h2 { margin: 0; font: 700 23px/1.2 var(--font-display); }
+.admin-points-dialog p { margin: 12px 0 18px; }
+.admin-points-dialog label { display: block; margin-bottom: 6px; font-size: 14px; }
+.admin-points-dialog input[type="number"], .admin-player-search input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-line);
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+}
+.admin-points-dialog input:focus-visible { outline: 2px solid var(--ui-accent); }
+.admin-points-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; margin-top: 18px; }
+.admin-section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.admin-section-heading h2 { margin: 0; }
+.admin-player-search { display: flex; align-items: center; gap: 8px; width: min(100%, 20rem); color: var(--ui-heading); }
+.admin-player-search input { min-width: 0; }
+.admin-points-mode { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; border: 0; }
+.admin-points-mode legend { margin-bottom: 8px; }
+.admin-points-mode label { display: flex; align-items: center; gap: 7px; margin: 0; padding: 8px 12px; border: 1px solid var(--ui-line); border-radius: 8px; cursor: pointer; }
+.admin-points-mode label:has(:checked) { border-color: var(--ui-accent); }
+.admin-points-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 0; }
+.admin-points-preview div { padding: 12px; border: 1px solid var(--ui-line); border-radius: 8px; overflow-wrap: anywhere; }
+.admin-points-preview dd { margin: 4px 0 0; font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.admin-dashboard { display: grid; gap: clamp(18px, 3vw, 32px); }
+.admin-dashboard .page-title, .admin-dashboard .stats-grid { margin-block: 0; }
+.admin-dashboard .admin-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-dashboard section[id] { scroll-margin-top: 5rem; }
+.admin-dashboard .admin-form { margin-block: 12px 0; }

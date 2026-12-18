@@ -1,0 +1,120 @@
+.defense-console {
+  padding: 12px clamp(10px, 2vw, 24px) 10px;
+  background: radial-gradient(ellipse at 28% 0%, #283249 0%, transparent 65%), #101726;
+  border-top: 1px solid #94b8ce52;
+  color: #f5f1ff;
+  font: 500 13px/1.28 'DM Sans', sans-serif;
+}
+
+.game-stage:has(.game-cover) .defense-console { display: none; }
+
+.defense-console-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.defense-console-heading h2 {
+  margin: 0;
+  font: 700 17px/1.2 var(--font-display);
+}
+
+.defense-coins, .defense-cost { color: #ffdb9e; }
+.defense-coins strong { font-variant-numeric: tabular-nums; }
+.defense-cost-low { color: #ffc4ad; }
+
+.defense-console-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(135px, .8fr);
+  gap: 8px;
+}
+
+.defense-console-grid button {
+  min-width: 0;
+  min-height: 64px;
+  padding: 6px 9px;
+  border: 1px solid #a5b5d63d;
+  border-radius: 9px;
+  background: #151d30;
+  color: #f5f1ff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .18s, border-color .18s, box-shadow .18s;
+}
+
+.defense-tower-card {
+  display: flex;
+  align-items: center;
+  gap: clamp(3px, .8vw, 10px);
+  --tower-accent: #cbb1ff;
+}
+
+.defense-tower-mortar { --tower-accent: #ffc282; }
+.defense-tower-frost { --tower-accent: #9cefff; }
+
+.defense-tower-card img {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(32px, 5vw, 61px);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.defense-tower-copy, .defense-upgrade-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.defense-tower-copy strong, .defense-upgrade-card strong {
+  font: 700 16px/1.15 var(--font-display);
+  color: var(--tower-accent, #eadfff);
+}
+
+.defense-tower-copy > span, .defense-upgrade-card > span { font-size: 12px; }
+.defense-tower-copy > span:first-of-type, .defense-upgrade-card > span:first-of-type { color: #d1d8e9; }
+
+.defense-console-grid button:focus-visible {
+  outline: 2px solid #f7f0ff;
+  outline-offset: 2px;
+}
+
+.defense-console-grid button:disabled { cursor: default; }
+.defense-upgrade-card:disabled { opacity: .64; }
+
+.defense-console-grid .defense-tower-card[aria-pressed="true"],
+.defense-console-grid .defense-tower-card:hover:enabled {
+  border-color: var(--tower-accent);
+  background: color-mix(in srgb, var(--tower-accent) 14%, #151d30);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--tower-accent) 14%, transparent);
+}
+
+.defense-console-grid .defense-upgrade-card:hover:enabled { border-color: #eadfff; }
+.defense-console-message { margin: 8px 0 0; color: #d1d8e9; }
+
+.game-stage.defense-stage:fullscreen .phaser-shell {
+  width: min(100vw, max(280px, calc((100dvh - 170px) * 16 / 9)));
+}
+
+@media (max-width: 575px) {
+  .defense-console-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .defense-console-grid .defense-tower-card { flex-direction: column; align-items: center; gap: 0; text-align: center; }
+  .defense-console-grid .defense-upgrade-card {
+    grid-column: 1 / -1;
+    min-height: 38px;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .defense-console-message { font-size: 12px; }
+  .game-stage.defense-stage:fullscreen .phaser-shell {
+    width: min(100vw, max(280px, calc((100dvh - 245px) * 16 / 9)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .defense-console-grid button { transition: none; }
+}

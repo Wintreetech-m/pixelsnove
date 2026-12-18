@@ -1,0 +1,458 @@
+﻿.kingdom-stage {
+  --kingdom-gold: #f4d38d;
+  --kingdom-muted: #d1c5a3;
+  --kingdom-border: #9b794d;
+  background: #28271c;
+  border-color: var(--kingdom-border);
+  isolation: isolate;
+  scroll-margin-top: 84px;
+}
+
+.kingdom-stage .game-viewport-actions {
+  top: 15px;
+  right: 14px;
+}
+
+.kingdom-stage .game-viewport-actions > button {
+  color: #fae6b7;
+  border-color: #c2a36d70;
+  background: #1e241e;
+}
+
+.kingdom-stage .game-cover {
+  justify-content: flex-end;
+  padding: 0 15px clamp(14px, 5vw, 64px);
+  background: linear-gradient(180deg, #161c1a00 20%, #1a221b55 52%, #161a15f5 100%);
+  backdrop-filter: none;
+}
+
+.kingdom-stage .game-cover h2,
+.kingdom-stage .game-over h2 {
+  margin: 5px 0 7px;
+  color: #fff0c9;
+  font-family: Georgia, 'Times New Roman', serif;
+  text-shadow: 0 3px 14px #171810;
+}
+
+.kingdom-stage .game-cover p {
+  max-width: 440px;
+  margin-bottom: 12px;
+  color: #fbebc7;
+}
+
+.kingdom-stage .game-cover .button-primary,
+.kingdom-stage .game-over .button-primary {
+  background: linear-gradient(135deg, #f5dea4, #d4aa63);
+  color: #2c2317;
+  box-shadow: 0 4px 15px #1718108a;
+}
+
+.kingdom-game {
+  width: 100%;
+}
+
+.kingdom-banner {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 4vw, 56px);
+  min-height: 65px;
+  padding: 8px 120px 8px 18px;
+  background: linear-gradient(96deg, #383a28, #282c21 66%);
+  border-bottom: 1px solid #cfab6369;
+  color: var(--kingdom-gold);
+}
+
+.kingdom-wood,
+.kingdom-mission > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.kingdom-wood {
+  flex: none;
+  font-size: 12px;
+}
+
+.kingdom-wood strong {
+  margin-left: 5px;
+  font: 700 20px Georgia, serif;
+  color: #fff1ce;
+}
+
+.kingdom-banner small {
+  display: block;
+  color: var(--kingdom-muted);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.kingdom-mission {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+  width: min(100%, 280px);
+  font-size: 12px;
+}
+
+.kingdom-mission > div {
+  grid-column: 1 / -1;
+  margin-bottom: 3px;
+}
+
+.kingdom-mission small {
+  white-space: nowrap;
+}
+
+.kingdom-mission progress {
+  width: 100%;
+  height: 6px;
+  appearance: none;
+  border: 0;
+  border-radius: 9px;
+  background: #181e19;
+  accent-color: #e7bc66;
+}
+
+.kingdom-mission progress::-webkit-progress-bar {
+  border-radius: 9px;
+  background: #181e19;
+}
+
+.kingdom-mission progress::-webkit-progress-value {
+  border-radius: 9px;
+  background: #e7bc66;
+}
+
+.kingdom-objective {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 18px;
+  margin: 0;
+  padding: 8px 16px;
+  background: #303224;
+  color: #fae6b7;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.kingdom-contract {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kingdom-contract li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.kingdom-contract [data-complete="true"] {
+  color: #bfd6a4;
+}
+
+.kingdom-permits {
+  color: var(--kingdom-muted);
+  white-space: nowrap;
+}
+
+.kingdom-permits strong {
+  color: var(--kingdom-gold);
+}
+
+.kingdom-build-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  padding: 7px 16px;
+  background: #252b21;
+  color: var(--kingdom-muted);
+  font-size: 12px;
+}
+
+.kingdom-build-choices {
+  display: flex;
+  min-width: 0;
+  gap: 5px;
+}
+
+.kingdom-build-choices button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 4px 8px;
+  border: 1px solid #a78e6266;
+  border-radius: 5px;
+  background: #32392b;
+  color: #fff0cc;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.kingdom-build-choices button[aria-pressed="true"] {
+  border-color: #e7b85f;
+  background: #52452c;
+  box-shadow: inset 0 -2px #e7b85f;
+}
+
+.kingdom-build-choices button:focus-visible {
+  outline: 2px solid #fff0ae;
+  outline-offset: 2px;
+}
+
+.kingdom-build-choices small {
+  margin-left: 2px;
+  color: #e2c98f;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.kingdom-clearing-label {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: #253021df;
+  color: #fff0cf;
+  font-size: clamp(8px, 1.1vw, 13px);
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.kingdom-map {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #304b32 url('/game-art/kingdom-builder.webp') center / cover;
+}
+
+.kingdom-map .kingdom-map-canvas,
+.kingdom-stage:fullscreen .kingdom-map .kingdom-map-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+}
+
+.kingdom-plots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.kingdom-plots button {
+  position: absolute;
+  width: 4.6%;
+  height: 5.8%;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.kingdom-plots button::after {
+  content: '';
+  position: absolute;
+  inset: 29% 19%;
+  border: 1px dashed #f5e9a8aa;
+  border-radius: 50%;
+  background: #28422425;
+  box-shadow: 0 1px 2px #1d2b19a0;
+}
+
+.kingdom-plots button[aria-disabled="true"],
+.kingdom-plots button:disabled {
+  cursor: default;
+}
+
+.kingdom-plots button[aria-disabled="true"]::after,
+.kingdom-plots button:disabled::after {
+  display: none;
+}
+
+.kingdom-plots button:enabled:not([aria-disabled="true"]):hover::after,
+.kingdom-plots button:focus-visible::after {
+  display: block;
+  inset: 18% 7%;
+  border: 2px solid #fff0ae;
+  background: #ffda6740;
+  box-shadow: 0 0 8px #fff0ae77;
+}
+
+.kingdom-plots button:focus-visible {
+  outline: 2px solid #fff0ae;
+  outline-offset: -2px;
+  border-radius: 50%;
+}
+
+.kingdom-plots button[data-buildable="true"]::after {
+  border-style: solid;
+  border-color: #ffe8a6;
+  background: #f0ca5c42;
+}
+
+.kingdom-plots button[data-buildable="false"]:not(:hover):not(:focus-visible)::after {
+  opacity: .35;
+}
+
+.kingdom-map-pause {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #222c2152;
+  color: #fff1db;
+  font: 700 clamp(22px, 4vw, 44px) Georgia, serif;
+  text-shadow: 0 2px 9px #1a211a;
+  pointer-events: none;
+}
+
+.kingdom-stage:has(.game-cover) .kingdom-map-pause {
+  display: none;
+}
+
+.kingdom-dispatch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  margin: 0;
+  padding: 8px 16px;
+  background: #2d2d20;
+  border-top: 1px solid #cfab6369;
+  color: #faf0d5;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.kingdom-dispatch svg {
+  flex: none;
+  color: var(--kingdom-gold);
+}
+
+.kingdom-stage:fullscreen {
+  display: block;
+  overflow: auto;
+}
+
+.kingdom-stage:fullscreen .kingdom-game {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 1600px);
+  height: 100%;
+  margin: auto;
+  padding-top: 54px;
+}
+
+.kingdom-stage:fullscreen .kingdom-game > :not(.kingdom-map-frame) {
+  flex: none;
+}
+
+.kingdom-stage:fullscreen .kingdom-map-frame {
+  display: grid;
+  flex: 1 0 0;
+  min-height: min(160px, 35dvh);
+  container-type: size;
+  place-items: center;
+}
+
+.kingdom-stage:fullscreen .kingdom-map {
+  width: min(100cqw, calc(100cqh * 16 / 9));
+}
+
+@media (max-width: 620px) {
+  .kingdom-stage .game-viewport-actions {
+    top: 12px;
+    right: 6px;
+  }
+
+  .kingdom-stage .game-viewport-actions > button {
+    padding: 7px 6px;
+    font-size: 10px;
+  }
+
+  .kingdom-banner {
+    min-height: 52px;
+    gap: 9px;
+    padding: 6px 85px 6px 7px;
+  }
+
+  .kingdom-stage:fullscreen .kingdom-banner {
+    padding-right: 7px;
+  }
+
+  .kingdom-wood,
+  .kingdom-mission > div {
+    gap: 4px;
+  }
+
+  .kingdom-banner svg {
+    width: 13px;
+  }
+
+  .kingdom-wood strong {
+    font-size: 15px;
+  }
+
+  .kingdom-mission,
+  .kingdom-dispatch {
+    font-size: 11px;
+  }
+
+  .kingdom-banner small {
+    font-size: 9px;
+  }
+
+  .kingdom-objective,
+  .kingdom-build-tools {
+    padding-inline: 7px;
+    font-size: 11px;
+  }
+
+  .kingdom-build-choices {
+    width: 100%;
+  }
+
+  .kingdom-build-choices button {
+    flex: 1;
+    min-height: 42px;
+    padding-inline: 5px;
+  }
+
+  .kingdom-build-choices svg {
+    flex: none;
+    width: 13px;
+  }
+
+  .kingdom-build-choices small {
+    display: block;
+    margin-left: 0;
+  }
+
+  .kingdom-dispatch {
+    padding-inline: 7px;
+  }
+
+  .kingdom-stage .game-cover .button-primary {
+    padding: 8px 12px;
+  }
+}

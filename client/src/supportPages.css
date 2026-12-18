@@ -1,0 +1,43 @@
+.support-page { max-width: 960px; }
+.support-page .page-title h1 { color: #ffeed2; }
+.support-page h2 { color: #ebddbc; }
+.support-page p { line-height: 1.65; }
+.support-faq { display: grid; gap: 9px; margin-bottom: 22px; }
+.support-faq details, .support-policy, .support-contact, .support-about {
+  border: 1px solid #63867759;
+  border-radius: 10px;
+  background: #14292b;
+}
+.support-faq summary { display: flex; justify-content: space-between; gap: 12px; padding: 15px; cursor: pointer; font-weight: 700; }
+.support-faq summary::-webkit-details-marker { display: none; }
+.support-faq summary svg { flex: none; transition: transform .2s; }
+.support-faq details[open] svg { transform: rotate(180deg); }
+.support-faq p { margin: 0; padding: 0 15px 15px; color: #c9dbd5; }
+.support-about { overflow: hidden; padding: 0; }
+.support-about img { display: block; width: 100%; height: clamp(180px,35vw,350px); object-fit: cover; }
+.support-about > div, .support-policy, .support-contact { padding: clamp(16px,4vw,30px); }
+.support-policy section + section { margin-top: 24px; }
+.support-policy h2, .support-about h2 { margin: 0; font: 600 24px Georgia,serif; }
+.support-policy p, .support-about p { color: #c9dbd5; }
+.support-policy a { display: inline-flex; gap: 8px; align-items: center; color: #b4f1d1; }
+.support-contact { display: grid; gap: 15px; }
+.support-contact label { display: grid; gap: 6px; color: #e3efea; font-size: 14px; font-weight: 650; }
+.support-contact input, .support-contact textarea { width: 100%; padding: 11px; border: 1px solid #7fa49177; border-radius: 6px; background: #0c2024; color: #f4efdb; font: inherit; }
+.support-contact textarea { resize: vertical; }
+.support-contact button { justify-self: start; }
+.support-contact-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 16px; align-items: start; }
+.support-company h2 { margin: 0 0 14px; font-size: 22px; }
+.support-company > p, .contact-privacy { color: var(--ui-muted); margin-bottom: 0; }
+.contact-privacy { margin-top: 0; }
+.contact-privacy a { color: var(--ui-accent); text-decoration: underline; }
+.policy-company { margin-bottom: 16px; }
+@media (max-width: 680px) {
+  .support-contact-layout { grid-template-columns: minmax(0, 1fr); }
+}
+.support-inbox details + details { margin-top: 10px; }
+.support-inbox details { overflow-wrap: anywhere; }
+.support-inbox summary { cursor: pointer; }
+.support-message { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  .support-faq summary svg { transition: none; }
+}

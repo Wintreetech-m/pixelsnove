@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({userId:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},transactionId:{type:String,required:true,unique:true},packageId:{type:String,required:true},packageName:{type:String,required:true},amount:{type:Number,required:true,default:0},currency:{type:String,default:'DEMO'},credits:{type:Number,required:true,min:1},paymentMethod:{type:String,default:'simulation'},status:{type:String,enum:['pending','completed','failed','cancelled'],default:'pending',index:true},createdAt:{type:Date,default:Date.now},completedAt:Date},{versionKey:false});
+export default mongoose.model('DemoPayment',schema);

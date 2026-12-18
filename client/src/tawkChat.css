@@ -1,0 +1,35 @@
+.tawk-chat {
+  position: fixed;
+  right: 86px;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 24;
+}
+
+.tawk-chat-launcher {
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  border: 1px solid #8ae7d5;
+  border-radius: 999px;
+  background: #9be8d7;
+  color: #102823;
+  font: 700 14px/1 'DM Sans', sans-serif;
+  box-shadow: 0 6px 24px #080711a8;
+  cursor: pointer;
+}
+
+.tawk-chat-launcher:disabled { cursor: wait; }
+.tawk-chat-launcher:focus-visible { outline: 2px solid var(--ui-heading); outline-offset: 3px; }
+
+@media (max-width: 760px), (max-height: 640px) {
+  .tawk-chat { right: max(1rem, env(safe-area-inset-right)); }
+}
+
+@media (max-width: 760px) {
+  .tawk-chat-launcher { width: 48px; padding: 0; }
+  .tawk-chat-launcher span { display: none; }
+}
