@@ -56,6 +56,8 @@
 .rail-brand.brand { position: relative; width: max-content; }
 .rail-navigation, .rail-group { display: grid; justify-items: center; gap: 4px; }
 .rail-navigation { width: 100%; gap: 8px; }
+.rail-chat { margin-top: auto; padding-top: 6px; }
+.rail-chat .rail-item { border-color: var(--ui-line); background: var(--ui-panel); }
 .rail-group + .rail-group { width: 100%; padding-top: 7px; border-top: 1px solid #709c8b3b; }
 .rail-item {
   position: relative;
@@ -128,6 +130,8 @@
   }
   .rail-brand .pixelsnove-mark { width: 37px; height: 37px; }
   .rail-toggle { display: grid; height: 37px; }
+  .rail-chat { position: fixed; right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); padding: 0; }
+  .rail-chat .rail-item { width: 46px; height: 46px; }
   .rail-navigation {
     position: absolute;
     top: calc(100% + 8px);

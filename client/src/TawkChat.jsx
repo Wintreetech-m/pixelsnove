@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
-import './tawkChat.css';
 
 const widgetPath = '6b251203da3acc4403d3bb48/1ka4csode';
 
-export default function TawkChat() {
+export default function TawkChat({ onOpen }) {
   const [status, setStatus] = useState('idle');
 
   useEffect(() => {
@@ -14,6 +13,12 @@ export default function TawkChat() {
   }, [status]);
 
   function openChat() {
+    onOpen();
+    if (status === 'ready') {
+      window.Tawk_API.showWidget();
+      window.Tawk_API.maximize();
+      return;
+    }
     setStatus('loading');
     window.Tawk_LoadStart = new Date();
     window.Tawk_API = {
@@ -28,6 +33,9 @@ export default function TawkChat() {
         window.Tawk_API.maximize();
         setStatus('ready');
       },
+      onChatMinimized() {
+        window.Tawk_API.hideWidget();
+      },
     };
     const script = document.createElement('script');
     script.src = `https://embed.tawk.to/${widgetPath}`;
@@ -38,19 +46,15 @@ export default function TawkChat() {
     document.head.append(script);
   }
 
-  if (status === 'ready') return null;
-
-  return <div className="tawk-chat">
-    {status === 'unavailable' ? (
-      <a className="tawk-chat-launcher" href={`https://tawk.to/chat/${widgetPath}`} target="_blank" rel="noopener noreferrer"
+  return status === 'unavailable' ? (
+      <a className="rail-item" href={`https://tawk.to/chat/${widgetPath}`} target="_blank" rel="noopener noreferrer" onClick={onOpen}
         aria-label="Open live chat in a new tab" title="Open live chat in a new tab">
-        <MessageCircle size={22} aria-hidden="true" /><span>Open chat</span>
+        <MessageCircle size={19} aria-hidden="true" /><span className="rail-label">Open chat in a new tab</span>
       </a>
     ) : (
-      <button type="button" className="tawk-chat-launcher" onClick={openChat} disabled={status === 'loading'}
+      <button type="button" className="rail-item" onClick={openChat} disabled={status === 'loading'}
         aria-label={status === 'loading' ? 'Opening live chat' : 'Open live chat'} title="Open live chat">
-        <MessageCircle size={22} aria-hidden="true" /><span>{status === 'loading' ? 'Opening…' : 'Chat'}</span>
+        <MessageCircle size={19} aria-hidden="true" /><span className="rail-label">{status === 'loading' ? 'Opening chat' : 'Chat'}</span>
       </button>
-    )}
-  </div>;
+    );
 }

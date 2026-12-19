@@ -132,18 +132,25 @@ img[src$="zombie-survival-3d-cover.webp"] { object-position: 68% 42%; }
 
 .platform-footer { padding: clamp(35px, 5vw, 70px) 0 0; color: var(--ui-muted); background: radial-gradient(ellipse at 14% 0%, #261941, transparent 65%), #100d1b; border-top: 1px solid var(--ui-line); }
 .footer-columns { display: grid; grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 40px); padding-bottom: clamp(24px, 3.4vw, 46px); }
-.footer-columns h2, .footer-information h2 { color: var(--ui-heading); font: 700 clamp(16px, 1.55vw, 22px)/1.04 var(--font-display); letter-spacing: -.03em; margin: 0 0 15px; }
-.footer-identity p { margin: 15px 0 0; max-width: 27ch; line-height: 1.65; }
+.footer-columns h2 { color: var(--ui-heading); font: 700 clamp(16px, 1.55vw, 22px)/1.04 var(--font-display); letter-spacing: -.03em; margin: 0 0 15px; }
+.footer-identity .company-details { margin-top: 14px; }
 .footer-columns ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.legal-reader { width: 100%; max-width: none; height: 100dvh; max-height: none; inset: 0; margin: 0; padding: 0; border: 0; background: #100d1b; color: var(--ui-muted); }
+.legal-reader::backdrop { background: #090711; }
+.legal-reader-layout { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100%; }
+.legal-reader-header, .legal-reader-nav { padding: 12px clamp(14px, 4vw, 58px); border-bottom: 1px solid var(--ui-line); background: #1a1429; }
+.legal-reader-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.legal-reader-nav { display: flex; gap: 8px; overflow-x: auto; }
+.legal-reader-nav button { flex: 0 0 auto; min-height: 40px; border-radius: 999px; white-space: nowrap; }
+.legal-reader-nav button[aria-pressed="true"] { border-color: var(--ui-accent); background: var(--ui-accent); color: #140d22; }
+.legal-reader-scroll { overflow-y: auto; overscroll-behavior: contain; padding: clamp(20px, 5vw, 58px) clamp(14px, 4vw, 48px); }
+.legal-reader-scroll article { max-width: 52rem; margin-inline: auto; }
+.legal-reader-scroll h1 { margin: 0 0 24px; color: var(--ui-heading); font: 700 clamp(28px, 5vw, 50px)/1.1 var(--font-display); }
 .platform-footer a { transition: color .2s; }
 .platform-footer a:hover { color: var(--ui-accent); }
-.footer-columns nav a, .footer-information p, .footer-legal { font-size: 14px; line-height: 1.45; }
-.footer-information, .footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; border-top: 1px solid var(--ui-line); }
-.footer-information { padding: 24px 0 28px; }
-.footer-information h2 { margin-bottom: 9px; }
-.footer-information a { font-weight: 700; color: var(--ui-heading); }
-.footer-information p { margin: 6px 0 0; }
-.footer-card-logos { display: flex; align-items: center; gap: 12px; width: max-content; padding: 8px 12px; border-radius: 8px; background: #fff; }
+.footer-columns nav a, .footer-legal { font-size: 14px; line-height: 1.45; }
+.footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; border-top: 1px solid var(--ui-line); }
+.footer-card-logos { display: flex; align-items: center; gap: 12px; width: max-content; margin-top: 14px; padding: 8px 12px; border-radius: 8px; background: #fff; }
 .footer-card-logos img { display: block; object-fit: contain; }
 .footer-legal { padding: 18px 0 24px; }
 .footer-legal nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
@@ -164,9 +171,8 @@ img[src$="zombie-survival-3d-cover.webp"] { object-position: 68% 42%; }
   .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; }
 }
 @media (max-width: 470px) {
-  .footer-columns, .footer-information, .footer-legal { display: grid; grid-template-columns: 1fr; }
+  .footer-columns, .footer-legal { display: grid; grid-template-columns: 1fr; }
   .footer-columns ul { gap: 10px; }
-  .footer-identity p { max-width: none; }
 }
 @media (max-width: 620px) {
   .game-page .game-stage .game-viewport-actions > button { font-size: 11px; }

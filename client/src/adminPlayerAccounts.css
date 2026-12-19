@@ -7,7 +7,7 @@
 .admin-points-dialog h2 { margin: 0; font: 700 23px/1.2 var(--font-display); }
 .admin-points-dialog p { margin: 12px 0 18px; }
 .admin-points-dialog label { display: block; margin-bottom: 6px; font-size: 14px; }
-.admin-points-dialog input[type="number"], .admin-player-search input {
+.admin-player-search input {
   width: 100%;
   padding: 10px 12px;
   background: var(--ui-panel);
@@ -34,3 +34,43 @@
 .admin-dashboard .admin-jump { display: flex; flex-wrap: wrap; gap: 8px; }
 .admin-dashboard section[id] { scroll-margin-top: 5rem; }
 .admin-dashboard .admin-form { margin-block: 12px 0; }
+.admin-dashboard .admin-form h3 { margin: 0 0 16px; color: var(--ui-heading); font-size: 1.05rem; }
+.admin-rewards-grid, .admin-package-grid { display: grid; align-items: start; gap: clamp(14px, 2.4vw, 24px); }
+.admin-rewards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.admin-package-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.admin-package-description { grid-column: 1 / -1; }
+.admin-field { display: grid; min-width: 0; gap: 8px; color: var(--ui-heading); font-size: .9rem; font-weight: 600; }
+.admin-points-dialog .admin-field label { margin: 0; }
+.admin-field > input, .admin-field > textarea, .admin-number, .admin-fixed-reward {
+  min-width: 0;
+  min-height: 50px;
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  color: var(--ui-heading);
+  background: #100e1d;
+}
+.admin-field > input, .admin-field > textarea { width: 100%; padding: 11px 13px; font: inherit; }
+.admin-field > textarea { resize: vertical; }
+.admin-field > :is(input, textarea):focus-visible, .admin-number:focus-within { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.admin-number { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 5px; padding: 4px; }
+.admin-number input { appearance: textfield; width: 100%; min-width: 0; padding: 0 2px; border: 0; background: transparent; color: inherit; font: 700 clamp(1rem, 2vw, 1.25rem)/1.4 var(--font-display); font-variant-numeric: tabular-nums; text-align: center; }
+.admin-number input:focus-visible { outline: 0; }
+.admin-number input::-webkit-inner-spin-button, .admin-number input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.admin-number button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; color: var(--ui-accent); background: #29223e; border: 1px solid var(--ui-line); border-radius: 7px; cursor: pointer; }
+.admin-number button:hover:not(:disabled) { color: var(--ui-heading); background: #3b2d61; }
+.admin-number button:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: -2px; }
+.admin-number button:disabled { opacity: .45; cursor: default; }
+.admin-number-unit, .admin-fixed-reward small, .admin-package-points small { color: var(--ui-muted); font-size: .75rem; }
+.admin-fixed-reward { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 12px; }
+.admin-fixed-reward b, .admin-package-points { font-variant-numeric: tabular-nums; }
+.admin-fixed-reward b { font-size: 1.18rem; }
+.admin-fixed-reward > span { display: inline-flex; align-items: center; gap: 5px; color: var(--ui-muted); font-size: .75rem; }
+.admin-form-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
+.admin-package-table td { font-size: .9rem; }
+.admin-package-table td .button { min-height: 34px; padding: 5px 12px; }
+.admin-package-status { display: inline-block; padding: 4px 9px; color: var(--ui-muted); border: 1px solid var(--ui-line); border-radius: 999px; white-space: nowrap; }
+.admin-package-status[data-active="true"] { color: #a9edcf; border-color: #488575; background: #183b35; }
+@media (max-width: 760px) {
+  .admin-rewards-grid, .admin-package-grid { grid-template-columns: minmax(0, 1fr); }
+  .admin-form-actions .button { width: 100%; }
+}

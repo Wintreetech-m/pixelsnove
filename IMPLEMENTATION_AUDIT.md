@@ -5,7 +5,7 @@ Scope: current repository files and local development services. This audit disti
 
 ## Architecture observed
 
-- The cookie preferences component stores Accept or Reject in a first-party cookie. Live chat is a separate control. The right-side launcher inserts the Tawk.to widget script on demand and links to the provider's direct chat page if the embed fails. Chrome verified both positions, independent behavior, and the fallback with intercepted widget responses. Live chat initialization remains unverified because local Chrome blocked the vendor script during the previous live check.
+- The cookie preferences component stores Accept or Reject in a first-party cookie. The right navigation's Chat control loads Tawk.to on demand, hides the vendor launcher on minimize, and links to the provider's direct chat page if the embed fails. Live chat initialization depends on the vendor script.
 - Client: React 18, Vite, React Router, CSS, and Phaser 3.87. Game pages lazy load `client/src/games/ArcadeGame.jsx`, which mounts the dedicated Kingdom Builder scene or the shared scene for the other five games.
 - The Express API uses scrypt password hashes and signed bearer tokens. Routes use `server/src/services/memoryStore.js`, backed by a local JSON file in development or a versioned MongoDB document when MongoDB is enabled.
 - The MongoDB adapter hydrates the shared store for each API request and commits mutations through a revision-checked atomic update. The cPanel entry point serves the Vite build and the API on the same origin.
@@ -99,7 +99,7 @@ Chrome verified that the gateway hero fills the first viewport at 1440 and 390 p
 - Local JSON storage is available for development. MongoDB mode uses an atomic compare-and-swap on one snapshot with a 16 MiB BSON document limit.
 - The development client supports a browser storage fallback when the API is unreachable. The production client uses the hosted API.
 - Demo payments are explicitly simulated; no real payment processor is configured.
-- Public pricing shows the starter balance rules and previews USD/EUR point packages. The footer links to the payment and delivery policy and shows the current card-payment availability. Visa and Mastercard logos appear in the labeled localhost design preview. The production footer does not show acceptance marks while checkout is unavailable.
+- Public pricing shows the starter balance rules and previews USD/EUR point packages. The footer Legal button opens a full-screen dialog that reuses the text from the standalone policy pages and offers nine policy choices. Visa and Mastercard artwork appears under Player account, with company and contact details below the Pixelsnove logo.
 
 ### Merchant disclosures
 

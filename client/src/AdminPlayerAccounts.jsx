@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
 import { setAdminUserPoints } from './services/platform.js';
+import AdminPointsInput from './AdminPointsInput.jsx';
 import './adminPlayerAccounts.css';
 
 export default function AdminPlayerAccounts({ users, onUpdated }) {
@@ -90,8 +91,9 @@ export default function AdminPlayerAccounts({ users, onUpdated }) {
           <label><input type="radio" name="mode" checked={mode === 'add'} onChange={() => { setMode('add'); setPoints(''); }} /> Add Points</label>
           <label><input type="radio" name="mode" checked={mode === 'set'} onChange={() => { setMode('set'); setPoints(String(player.credits)); }} /> Set balance</label>
         </fieldset>
-        <label htmlFor="admin-point-balance">{mode === 'add' ? 'Points to add' : 'New Points balance'}</label>
-        <input id="admin-point-balance" type="number" min={mode === 'add' ? 1 : 0} step="1" required value={points} onChange={event => setPoints(event.target.value)} disabled={saving} />
+        <AdminPointsInput label={mode === 'add' ? 'Points to add' : 'New Points balance'} min={mode === 'add' ? 1 : 0}
+          max={mode === 'add' ? Number.MAX_SAFE_INTEGER - player.credits : Number.MAX_SAFE_INTEGER}
+          value={points} onChange={setPoints} disabled={saving} />
         <dl className="admin-points-preview">
           <div><dt>Current balance</dt><dd>{player.credits.toLocaleString()}</dd></div>
           <div><dt>New balance</dt><dd>{valid ? nextBalance.toLocaleString() : '—'}</dd></div>

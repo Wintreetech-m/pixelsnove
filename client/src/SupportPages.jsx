@@ -124,21 +124,27 @@ const policyText = {
 };
 
 export function PolicyPage({ policy }) {
-  const [title, sections] = policyText[policy];
-  return <SupportPage title={title}>
-    <section className="panel support-company policy-company" aria-labelledby="policy-company">
-      <h2 id="policy-company">Company and correspondence</h2>
+  const [title] = policyText[policy];
+  return <SupportPage title={title}><PolicyDocument policy={policy} /></SupportPage>;
+}
+
+export function PolicyDocument({ policy, section, inReader = false, onNavigate }) {
+  const [, sections] = policyText[policy];
+  const visibleSections = section ? sections.filter(entry => entry[2] === section) : sections;
+  return <>
+    {!section && <section className="panel support-company policy-company">
+      <h2>Company and correspondence</h2>
       <CompanyDetails />
-    </section>
+    </section>}
     <div className="panel support-policy">
-      {sections.map(([heading, paragraph, id, action]) => <section key={heading} id={id}>
+      {visibleSections.map(([heading, paragraph, id, action]) => <section key={heading} id={id && (inReader ? `legal-${id}` : id)}>
         <h2>{heading}</h2><p>{paragraph}</p>
         {id === 'cookie-preferences' && <p>Opening live chat connects to Tawk.to, which uses its own browser storage to provide the chat. <a href="https://help.tawk.to/article/what-are-tawkto-cookies-and-what-do-they-do">Read about Tawk.to storage</a>.</p>}
-        {action && <Link to={action[0]}>{action[1]} <ArrowRight size={16} aria-hidden="true" /></Link>}
+        {action && <Link to={action[0]} onClick={onNavigate}>{action[1]} <ArrowRight size={16} aria-hidden="true" /></Link>}
       </section>)}
       <p>Questions about this policy? Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
     </div>
-  </SupportPage>;
+  </>;
 }
 
 export function ContactInbox() {

@@ -9,7 +9,7 @@ Updated: 2026-12-18
 - Localhost development runs allow temporary playtesting of all six games without a sign-in or Points. Playtest runs are unsaved. Chrome verified all six guest starts locally, a Kingdom Builder level transition, and the sign-in gates in the production build.
 - The header and Point Box show one balance. Players start with 40 Points. A successful level clear uses 10 Points across all six games, including each Kingdom Builder contract.
 - Players must sign in and have at least 10 Points to start or continue a game. Guests can browse the catalog and read the guides. Signed-in players can earn more through daily rewards and achievements.
-- Pricing includes a USD/EUR package preview and level-clear calculator. The footer identifies live card payments as unavailable. The localhost development footer previews the Visa and Mastercard logo placement above the payment status.
+- Pricing includes a USD/EUR package preview and level-clear calculator. The footer places Visa and Mastercard artwork below Player account and the company address and support email below the Pixelsnove logo.
 - Chrome verified the sign-in gate on all six routes, the return to Kingdom Builder after registration, the 10-Point charge for completing a contract, and the zero-balance gate after spending the rest in Tower Defense. The isolated API test verified account grants, shared deductions, idempotent retries, and concurrent requests competing for the final 10 Points.
 
 ## Navigation and support
@@ -18,7 +18,7 @@ Updated: 2026-12-18
 - Tawk.to has a separate launcher on the right and loads when a visitor opens chat. Cookie choices do not change the chat state. The launcher offers the direct Tawk.to chat link if the embedded widget is unavailable.
 - Chrome verified both controls on desktop and mobile, cookie choice persistence, and opening chat after Reject. The widget callbacks and fallback were tested with intercepted responses. All 54 game tests and the production build passed.
 - A new Pixelsnove mark leads the right-side icon navigation. Labels appear on hover and keyboard focus, and the compact menu shows labels on small screens. Icon and menu animation respects reduced motion.
-- About, FAQ, and Contact are public routes. The shared footer links to Privacy, Terms of use, Browser storage, and the Payments, delivery and Arcade Points policy.
+- About, FAQ, and Contact are public routes. The footer Legal button opens a full-screen reader with nine policy choices. Chat sits at the bottom of the desktop rail and at the bottom right on phones.
 - The footer, Contact page and four policy pages show VIREXONIX COP LTD, its Birmingham registered office and support@pixelsnove.com. The policy pages describe Points, USD/EUR previews, digital delivery, refund and cancellation enquiries, and browser storage.
 - The shared public company details omit the registration jurisdiction line.
 - Chrome verified the company block, email links and policy navigation at desktop and phone widths.
@@ -148,4 +148,5 @@ Updated: 2026-12-18
 
 - Tower Defense was expanded with three tower roles, interactive build/upgrade cards, three upgrade tiers, elite enemy variants, and champion waves. Added rule coverage for tower stat scaling and upgrade affordability; test suite not run.
 - The player Points editor offers Add Points and Set balance with a live balance preview. The API checks the current balance and records the resulting change in the Points ledger.
+- Admin rewards, demo packages, and player adjustments share styled numeric controls. Chrome verified reward increment and decrement, the player balance preview, package status, and the single-column mobile form layout with mock admin data.
 - Contact submissions are saved to the admin inbox and emailed when SMTP is configured. Account creation sends a welcome message, and password resets use short-lived, single-use email links. Production mail delivery depends on the cPanel mailbox configuration.

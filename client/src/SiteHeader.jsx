@@ -2,6 +2,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import { BookOpen, CircleHelp, Coins, Gamepad2, Gift, House, LogIn, LogOut, Mail, Medal, Menu, Settings, ShoppingBag, Tag, Trophy, UserRound, UserRoundPlus, X } from 'lucide-react';
 import './siteHeader.css';
+import TawkChat from './TawkChat.jsx';
 
 const publicLinks = [
   ['/', 'Home', House],
@@ -55,5 +56,6 @@ export default function SiteHeader({ user, onLogout }) {
         {user && <button type="button" className="rail-item" aria-label="Log out" onClick={() => { close(); onLogout(); }}><LogOut size={19} aria-hidden="true" /><span className="rail-label">Log out</span></button>}
       </div>
     </nav>
+    <div className="rail-chat"><TawkChat onOpen={close} /></div>
   </header>;
 }
